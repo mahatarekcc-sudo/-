@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسجيل في لجان مجلس الشيوخ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #2d8bc0;
+            --success: #28a745;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* الهيدر */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(26, 95, 122, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* التعليمات */
+        .instructions {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary);
+        }
+        
+        .instructions h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .step {
+            padding: 20px;
+            background: var(--light);
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .step-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* نموذج التسجيل */
+        .registration-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .required {
+            color: var(--danger);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: var(--light);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(45, 139, 192, 0.2);
+            background: white;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(26, 95, 122, 0.3);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* رسائل التنبيه */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        /* حالة اللجنة */
+        .committee-status {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid #e1e5e9;
+        }
+        
+        .status-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .status-item {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .status-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .progress-container {
+            margin-top: 15px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* الأقسام الأخرى */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        /* الفوتر */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            border-top: 1px solid #e1e5e9;
+            margin-top: 40px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .registration-card {
+                padding: 20px;
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* أنيميشن للنجاح */
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .success-animation {
+            animation: successPulse 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h1>التسجيل في لجان مجلس الشيوخ</h1>
+                <p class="subtitle">
+                    نظام التسجيل الإلكتروني للجان مجلس الشيوخ المصري. اختر محافظتك واللجنة المناسبة للتسجيل.
+                    <br><strong>ملاحظة:</strong> كل لجنة تستقبل 4 أفراد فقط من نفس المحافظة.
+                </p>
+            </div>
+        </header>
+        
+        <!-- التعليمات -->
+        <section class="instructions">
+            <h3><i class="fas fa-info-circle"></i> كيف تسجل؟</h3>
+            <p>اتبع هذه الخطوات البسيطة للتسجيل في اللجنة المناسبة:</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <h4>الخطوة الأولى</h4>
+                    <p>أدخل اسمك الكامل كما هو في بطاقتك الشخصية</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h4>الخطوة الثانية</h4>
+                    <p>اختر المحافظة التابع لها من القائمة</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h4>الخطوة الثالثة</h4>
+                    <p>اختر اللجنة التي ترغب في الانضمام إليها</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <h4>الخطوة الرابعة</h4>
+                    <p>اضغط على زر التسجيل وسيتم حفظ بياناتك</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- نموذج التسجيل -->
+        <section class="registration-card">
+            <h2><i class="fas fa-edit"></i> نموذج التسجيل الإلكتروني</h2>
+            
+            <div class="alert alert-info" id="welcomeMessage">
+                <i class="fas fa-hand-paper"></i>
+                <div>
+                    <strong>مرحباً بك!</strong> يمكنك التسجيل في أي لجنة متاحة. إذا كانت اللجنة مكتملة (4 أشخاص) فلن تستطيع التسجيل فيها.
+                </div>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="name">
+                        <i class="fas fa-user"></i>
+                        الاسم الكامل
+                        <span class="required">*</span>
+                    </label>
+                    <input type="text" id="name" required 
+                           placeholder="أدخل اسمك الثلاثي بالكامل كما في البطاقة الشخصية">
+                </div>
+                
+                <div class="form-group">
+                    <label for="governorate">
+                        <i class="fas fa-map-marker-alt"></i>
+                        المحافظة
+                        <span class="required">*</span>
+                    </label>
+                    <select id="governorate" required>
+                        <option value="">-- اختر محافظتك --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="committee">
+                        <i class="fas fa-clipboard-check"></i>
+                        اللجنة
+                        <span class="required">*</span>
+                    </label>
+                    <select id="committee" required>
+                        <option value="">-- اختر اللجنة --</option>
+                    </select>
+                </div>
+                
+                <!-- حالة اللجنة -->
+                <div class="committee-status" id="committeeStatus">
+                    <h4><i class="fas fa-chart-line"></i> حالة اللجنة المختارة</h4>
+                    <div class="status-info">
+                        <div class="status-item">
+                            <div>المسجلين</div>
+                            <div class="status-value" id="currentCount">0</div>
+                        </div>
+                        <div class="status-item">
+                            <div>الحد الأقصى</div>
+                            <div class="status-value">4</div>
+                        </div>
+                        <div class="status-item">
+                            <div>المتاح</div>
+                            <div class="status-value" id="availableSeats">4</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" id="progressBar" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>0 مسجل</span>
+                            <span>4 مقاعد</span>
+                        </div>
+                    </div>
+                    
+                    <div id="statusMessage" style="margin-top: 10px; font-size: 14px;">
+                        اختر محافظة ولجنة لعرض الحالة
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال التسجيل
+                </button>
+            </form>
+            
+            <div id="messageContainer"></div>
+        </section>
+        
+        <!-- لوحة المعلومات -->
+        <div class="dashboard">
+            <div class="card">
+                <h3><i class="fas fa-chart-pie"></i> إحصائيات سريعة</h3>
+                <div id="quickStats">
+                    <p>إجمالي المسجلين: <strong id="totalRegistrants">0</strong></p>
+                    <p>اللجان المكتملة: <strong id="completedCommittees">0</strong></p>
+                    <p>اللجان المتاحة: <strong id="availableCommittees">14</strong></p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-history"></i> آخر المسجلين</h3>
+                <div id="recentRegistrants">
+                    <p>لا يوجد مسجلين حتى الآن</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-question-circle"></i> معلومات مهمة</h3>
+                <ul style="padding-right: 20px;">
+                    <li>كل لجنة تستقبل 4 أفراد فقط من نفس المحافظة</li>
+                    <li>عند اكتمال اللجنة، سيتم إغلاقها تلقائياً</li>
+                    <li>يمكنك اختيار لجنة أخرى إذا كانت لجنتك المفضلة ممتلئة</li>
+                    <li>التسجيل مفتوح حتى اكتمال جميع المقاعد</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- الفوتر -->
+        <footer class="footer">
+            <p>© 2024 نظام التسجيل الإلكتروني للجان مجلس الشيوخ المصري</p>
+            <p>تم التطوير لتسهيل عملية التسجيل والتوزيع العادل للمقاعد</p>
+            
+            <div class="footer-links">
+                <a href="#" onclick="showHelp()"><i class="fas fa-life-ring"></i> المساعدة</a>
+                <a href="#" onclick="showContact()"><i class="fas fa-envelope"></i> اتصل بنا</a>
+                <a href="#" onclick="showPrivacy()"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 14px; color: #888;">
+                <i class="fas fa-mobile-alt"></i>
+                يمكنك استخدام النظام من أي جهاز (كمبيوتر، هاتف، تابلت)
+            </p>
+        </footer>
+    </div>
+
+    <!-- نافذة المساعدة -->
+    <div id="helpModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 10px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+            <h3><i class="fas fa-life-ring"></i> مركز المساعدة</h3>
+            <p>إذا واجهتك أي مشكلة في التسجيل:</p>
+            <ul style="margin: 15px 0 15px 20px;">
+                <li>تأكد من اتصال الإنترنت</li>
+                <li>اختر محافظة ولجنة قبل التسجيل</li>
+                <li>إذا كانت اللجنة مكتملة، اختر لجنة أخرى</li>
+                <li>للشكاوى: example@email.com</li>
+            </ul>
+            <button onclick="closeHelp()" style="background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // البيانات - باستخدام أسماء مختلفة لتجنب التعارض
+        const govList = [
+            "القاهرة", "الإسكندرية", "بورسعيد", "السويس", "دمياط", "الدقهلية", "الشرقية",
+            "القليوبية", "كفر الشيخ", "الغربية", "المنوفية", "البحيرة", "الإسماعيلية",
+            "الجيزة", "بني سويف", "الفيوم", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر",
+            "أسوان", "البحر الأحمر", "الوادي الجديد", "مطروح", "شمال سيناء", "جنوب سيناء"
+        ];
+
+        const committeeList = [
+            "لجنة الصحة", "لجنة التعليم", "لجنة الشؤون الاقتصادية", "لجنة الشؤون الاجتماعية",
+            "لجنة الشؤون العربية والدولية", "لجنة الشؤون الدستورية والتشريعية", "لجنة الدفاع والأمن القومي",
+            "لجنة الإسكان والمرافق", "لجنة النقل والمواصلات", "لجنة الزراعة والري", 
+            "لجنة الثقافة والإعلام", "لجنة الشباب والرياضة", "لجنة حقوق الإنسان", "لجنة الشئون المالية"
+        ];
+
+        // تحميل البيانات المحفوظة
+        let allRegistrants = JSON.parse(localStorage.getItem('senateRegistrants')) || [];
+        let allCommitteeCounts = JSON.parse(localStorage.getItem('senateCommitteeCounts')) || {};
+
+        // تهيئة العدادات
+        function initCounts() {
+            let needsInit = false;
+            
+            govList.forEach(gov => {
+                if (!allCommitteeCounts[gov]) {
+                    allCommitteeCounts[gov] = {};
+                    needsInit = true;
+                }
+                
+                committeeList.forEach(committee => {
+                    if (!allCommitteeCounts[gov][committee]) {
+                        allCommitteeCounts[gov][committee] = 0;
+                        needsInit = true;
+                    }
+                });
+            });
+            
+            if (needsInit) {
+                saveAllCounts();
+            }
+        }
+
+        // حفظ البيانات
+        function saveAllRegistrants() {
+            localStorage.setItem('senateRegistrants', JSON.stringify(allRegistrants));
+        }
+
+        function saveAllCounts() {
+            localStorage.setItem('senateCommitteeCounts', JSON.stringify(allCommitteeCounts));
+        }
+
+        // عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initCounts();
+            
+            // عناصر DOM
+            const govSelect = document.getElementById('governorate');
+            const comSelect = document.getElementById('committee');
+            const regForm = document.getElementById('registrationForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // تعبئة المحافظات
+            govList.forEach(gov => {
+                const option = document.createElement('option');
+                option.value = gov;
+                option.textContent = gov;
+                govSelect.appendChild(option);
+            });
+            
+            // تعبئة اللجان
+            committeeList.forEach(com => {
+                const option = document.createElement('option');
+                option.value = com;
+                option.textContent = com;
+                comSelect.appendChild(option);
+            });
+            
+            // تحديث حالة اللجنة عند التغيير
+            govSelect.addEventListener('change', updateStatus);
+            comSelect.addEventListener('change', updateStatus);
+            
+            // معالجة التسجيل
+            regForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value.trim();
+                const governorate = govSelect.value;
+                const committee = comSelect.value;
+                
+                // التحقق من البيانات
+                if (!name) {
+                    showMsg('الرجاء إدخال الاسم الكامل', 'error');
+                    return;
+                }
+                
+                if (!governorate) {
+                    showMsg('الرجاء اختيار المحافظة', 'error');
+                    return;
+                }
+                
+                if (!committee) {
+                    showMsg('الرجاء اختيار اللجنة', 'error');
+                    return;
+                }
+                
+                // التحقق من توفر المقاعد
+                if (allCommitteeCounts[governorate][committee] >= 4) {
+                    showMsg('عذراً، هذه اللجنة مكتملة في محافظتك. الرجاء اختيار لجنة أخرى.', 'error');
+                    return;
+                }
+                
+                // تسجيل المستخدم
+                const newUser = {
+                    id: Date.now(),
+                    name: name,
+                    governorate: governorate,
+                    committee: committee,
+                    date: new Date().toISOString(),
+                    timestamp: Date.now()
+                };
+                
+                allRegistrants.push(newUser);
+                allCommitteeCounts[governorate][committee]++;
+                
+                // حفظ البيانات
+                saveAllRegistrants();
+                saveAllCounts();
+                
+                // إظهار رسالة النجاح
+                showMsg(`تم تسجيلك بنجاح! ${name} في ${committee} - ${governorate}`, 'success');
+                
+                // تحديث الواجهة
+                updateStatus();
+                updateStats();
+                updateRecentUsers();
+                
+                // إعادة تعيين النموذج بعد 2 ثانية
+                setTimeout(() => {
+                    document.getElementById('name').value = '';
+                    govSelect.value = '';
+                    comSelect.value = '';
+                    document.getElementById('statusMessage').textContent = 'اختر محافظة ولجنة لعرض الحالة';
+                    document.getElementById('progressBar').style.width = '0%';
+                    document.getElementById('currentCount').textContent = '0';
+                    document.getElementById('availableSeats').textContent = '4';
+                }, 2000);
+            });
+            
+            // التهيئة الأولية
+            updateStatus();
+            updateStats();
+            updateRecentUsers();
+        });
+
+        // تحديث حالة اللجنة
+        function updateStatus() {
+            const governorate = document.getElementById('governorate').value;
+            const committee = document.getElementById('committee').value;
+            const statusMsg = document.getElementById('statusMessage');
+            const progressBar = document.getElementById('progressBar');
+            const currentCount = document.getElementById('currentCount');
+            const availableSeats = document.getElementById('availableSeats');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (governorate && committee) {
+                const count = allCommitteeCounts[governorate][committee] || 0;
+                const remaining = 4 - count;
+                const percentage = (count / 4) * 100;
+                
+                currentCount.textContent = count;
+                availableSeats.textContent = remaining;
+                progressBar.style.width = percentage + '%';
+                
+                if (count >= 4) {
+                    statusMsg.innerHTML = `<span style="color: var(--danger);"><i class="fas fa-times-circle"></i> اللجنة مكتملة! الرجاء اختيار لجنة أخرى.</span>`;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-ban"></i> اللجنة مكتملة';
+                } else {
+                    statusMsg.innerHTML = `<span style="color: var(--success);"><i class="fas fa-check-circle"></i> اللجنة متاحة. ${remaining} مقاعد متبقية.</span>`;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال التسجيل';
+                }
+            } else {
+                statusMsg.textContent = 'اختر محافظة ولجنة لعرض الحالة';
+                progressBar.style.width = '0%';
+                currentCount.textContent = '0';
+                availableSeats.textContent = '4';
+            }
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            const totalReg = allRegistrants.length;
+            let completedCom = 0;
+            let totalCom = govList.length * committeeList.length;
+            
+            // حساب اللجان المكتملة
+            govList.forEach(gov => {
+                committeeList.forEach(com => {
+                    if (allCommitteeCounts[gov] && allCommitteeCounts[gov][com] >= 4) {
+                        completedCom++;
+                    }
+                });
+            });
+            
+            document.getElementById('totalRegistrants').textContent = totalReg;
+            document.getElementById('completedCommittees').textContent = completedCom;
+            document.getElementById('availableCommittees').textContent = totalCom - completedCom;
+        }
+
+        // تحديث آخر المسجلين
+        function updateRecentUsers() {
+            const container = document.getElementById('recentRegistrants');
+            
+            if (allRegistrants.length === 0) {
+                container.innerHTML = '<p>لا يوجد مسجلين حتى الآن</p>';
+                return;
+            }
+            
+            // أخذ آخر 5 مسجلين
+            const recent = allRegistrants.slice(-5).reverse();
+            let html = '';
+            
+            recent.forEach(user => {
+                const timeAgo = getTime(user.timestamp);
+                html += `
+                    <div style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                        <div><strong>${user.name}</strong></div>
+                        <div style="font-size: 14px; color: #666;">
+                            ${user.committee} - ${user.governorate}
+                        </div>
+                        <div style="font-size: 12px; color: #999;">${timeAgo}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // حساب الوقت المنقضي
+        function getTime(timestamp) {
+            const now = Date.now();
+            const diff = now - timestamp;
+            
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+            
+            if (minutes < 1) return 'الآن';
+            if (minutes < 60) return `قبل ${minutes} دقيقة`;
+            if (hours < 24) return `قبل ${hours} ساعة`;
+            return `قبل ${days} يوم`;
+        }
+
+        // عرض الرسائل
+        function showMsg(text, type) {
+            const container = document.getElementById('messageContainer');
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-error';
+            
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `alert ${alertClass} success-animation`;
+            msgDiv.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <div>${text}</div>
+            `;
+            
+            container.innerHTML = '';
+            container.appendChild(msgDiv);
+            
+            // إزالة الرسالة بعد 5 ثواني
+            setTimeout(() => {
+                msgDiv.style.opacity = '0';
+                setTimeout(() => {
+                    if (msgDiv.parentNode) {
+                        msgDiv.parentNode.removeChild(msgDiv);
+                    }
+                }, 300);
+            }, 5000);
+        }
+
+        // وظائف المساعدة
+        function showHelp() {
+            document.getElementById('helpModal').style.display = 'flex';
+        }
+
+        function closeHelp() {
+            document.getElementById('helpModal').style.display = 'none';
+        }
+
+        function showContact() {
+            alert('للاستفسارات والشكاوى:\nالبريد الإلكتروني: senate.registration@example.com\nالهاتف: 1234567890');
+        }
+
+        function showPrivacy() {
+            alert('سياسة الخصوصية:\nبياناتك محفوظة بشكل آمن ولا يتم مشاركتها مع أي جهة خارجية.\nيتم استخدام البيانات لأغراض التسجيل في اللجان فقط.');
+        }
+    </script>
+</body>
+</html>
+```
